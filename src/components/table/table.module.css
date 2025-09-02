@@ -1,0 +1,101 @@
+.table {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: 6px;
+  overflow-x: auto;
+  width: 100%;
+  padding: 10px 0;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.calendar_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 0 10px;
+}
+
+.year_title {
+  margin: 10px 0;
+}
+
+.year_grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: 6px;
+  width: 100%;
+}
+
+.month_title {
+  margin: 0 0 15px 0;
+}
+
+.month_weekdays {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.weekday {
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 6px 0;
+}
+
+.month_grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar_day {
+  height: 12px;
+  width: 12px;
+  border-radius: 3px;
+  font-size: 12px;
+  border: 1px solid #5a5a5a;
+  background-color: #242424;
+}
+.weekdays_container {
+  display: flex;
+  margin-bottom: 4px;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  justify-content: end;
+  overflow-y: hidden;
+}
+
+.week_titles {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 1fr);
+  justify-content: end;
+  align-items: end;
+  gap: 4px;
+}
+
+.week_day:nth-child(2n-1) {
+  visibility: hidden;
+}
+
+.week_day {
+  height: 13px;
+  font-size: 14px;
+  background-color: transparent;
+}
+
+.calendar_day.empty {
+  background: transparent;
+  cursor: default;
+  border-color: transparent;
+}
