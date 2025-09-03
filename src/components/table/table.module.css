@@ -1,4 +1,9 @@
-.header {
+.title {
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.options {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -6,18 +11,32 @@
   gap: 20px;
 }
 
+.select {
+  width: 100px;
+  height: 30px;
+  border: 1px solid var(--border);
+  background-color: #242424;
+  border-radius: 4px;
+  color: var(--foreground);
+  padding: 0 0.2rem;
+}
+
+.table_wrapper {
+  width: 100%;
+  overflow-x: auto;
+  padding: 1rem 0;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
 .table {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: max-content;
-  justify-content: center;
   gap: 6px;
-  overflow-x: auto;
-  width: 100%;
-  padding: 10px 0;
-  max-width: 1400px;
   margin: 0 auto;
-  padding: 1rem;
+  width: max-content;
+  padding: 0 2rem;
 }
 
 .year_title {
@@ -33,7 +52,9 @@
 }
 
 .month_title {
-  margin: 0 0 15px 0;
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+  font-weight: 500;
 }
 
 .month_weekdays {
@@ -62,7 +83,7 @@
   width: 12px;
   border-radius: 3px;
   font-size: 12px;
-  border: 1px solid #5a5a5a;
+  border: 1px solid var(--border);
   background-color: #242424;
 }
 .weekdays_container {
