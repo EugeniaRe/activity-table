@@ -156,10 +156,11 @@ export const Table = () => {
               <div className={styles.year_grid}>
                 {currentMonth !== null
                   ? renderMonth(currentMonth, year)
-                  : Object.keys(activity?.data[year]).map((month) =>
+                  : activity?.data[year]
+                  ? Object.keys(activity.data[year]).map((month) =>
                       renderMonth(Number(month), year)
-                    )}
-                {/* {currentMonth.map((el) => renderMonth(el, year))} */}
+                    )
+                  : null}
               </div>
             </div>
           ))}
