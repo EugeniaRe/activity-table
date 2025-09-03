@@ -8,6 +8,10 @@ export const Table = () => {
   const years = [2024, 2025];
 
   const [currentYear, setCurrentYear] = useState(years);
+  const [currentMonth, setCurrentMonth] = useState(
+    Array.from({ length: 12 }, (_, i) => i + 1)
+  );
+
   const generateMonthCalendar = (month: number, year: number) => {
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const firstDayOfMonth = new Date(year, month, 1).getDay();
@@ -48,17 +52,46 @@ export const Table = () => {
     );
   };
 
+  const handleYearChange = (year: string) => {
+    if (year === "all") {
+      setCurrentYear(years);
+    } else {
+      setCurrentYear([Number(year)]);
+    }
+  };
+
+  const handleMonthChange = (month: string) => {
+    if (month === "all") {
+      setCurrentMonth(Array.from({ length: 12 }, (_, i) => i + 1));
+    } else {
+      setCurrentMonth([Number(month)]);
+    }
+  };
+
   return (
     <>
       <div className={styles.header}>
-        <select name="year" id="year">
+        <label htmlFor="year">Year</label>
+        <select
+          name="year"
+          id="year"
+          onChange={(e) => handleYearChange(e.target.value)}
+        >
+          <option value="all">All</option>
           {years.map((year) => (
             <option key={year} value={year}>
               {year}
             </option>
           ))}
         </select>
-        <select name="month" id="month">
+
+        <label htmlFor="month">Month</label>
+        <select
+          name="month"
+          id="month"
+          onChange={(e) => handleMonthChange(e.target.value)}
+        >
+          <option value="all">All</option>
           {months.map((month, index) => (
             <option key={index} value={index}>
               {month}
@@ -78,11 +111,11 @@ export const Table = () => {
             ))}
           </div>
         </div>
-        {years.map((year) => (
+        {currentYear.map((year) => (
           <div key={year}>
             <div className={styles.year_title}>{year}</div>
             <div className={styles.year_grid}>
-              {Array.from({ length: 12 }, (_, i) => renderMonth(i, year))}
+              {currentMonth.map((el) => renderMonth(el, year))}
             </div>
           </div>
         ))}
